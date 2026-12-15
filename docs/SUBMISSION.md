@@ -1,10 +1,8 @@
 # Burn The Chat submission kit
 
-Everything here is a draft. Swap "PromoPilot" for the final name before submitting.
-
 ## Entry form
 
-**Name:** PromoPilot
+**Name:** Stallfront
 
 **One-liner:** Type what you want to promote, get a ready-to-post campaign screen grounded in your real Google Maps reviews, not a wall of text.
 
@@ -19,7 +17,7 @@ Everything here is a draft. Swap "PromoPilot" for the final name before submitti
 **Description:**
 
 Small local businesses ask chatbots for promo ideas and get 900 words they still have to turn into posts.
-PromoPilot answers with a working screen instead.
+Stallfront answers with a working screen instead.
 
 The owner types one line, like "weekend promo for our sate stall, budget Rp 200.000".
 A research agent uses Monid to pull the business's Google Maps reviews, nearby competitors and trending hashtags,
@@ -37,12 +35,12 @@ It runs in demo mode with no keys, and switches to live OpenUI and Monid when ke
 
 | Time | On screen | Voice-over or caption |
 | --- | --- | --- |
-| 0 to 5s | Split: a chatbot's long text answer vs. PromoPilot's board | "Ask a chatbot for a promo plan and you get this. Small businesses need this." |
+| 0 to 5s | Split: a chatbot's long text answer vs. Stallfront's board | "Ask a chatbot for a promo plan and you get this. Small businesses need this." |
 | 5 to 15s | Type "Taichan Bontet, Palembang" and the weekend promo line, press Build | "One line about what you want to promote." |
 | 15 to 25s | Research trace runs: Monid discover, run, cost; research cards appear | "It reads real Google Maps reviews, nearby competitors and what's trending, through Monid." |
 | 25 to 40s | Board streams in: calendar, captions with "Based on review" labels, poster style switch | "Then OpenUI builds a campaign you can use today. Every caption says where it came from." |
 | 40 to 50s | Tap "In Indonesian" or "More playful", v2 tab appears; copy the WhatsApp message | "Want it different? One tap rebuilds the whole screen." |
-| 50 to 60s | Name, one-liner, repo link | "PromoPilot. A ready-to-post campaign, not a wall of text." |
+| 50 to 60s | Name, one-liner, repo link | "Stallfront. A ready-to-post campaign, not a wall of text." |
 
 Tips: record in live mode with both keys so the "Live: OpenUI + Monid" badge shows. Keep the browser at 1280 wide.
 If live research for the demo business comes back thin, record with another business that has more reviews.
@@ -51,7 +49,7 @@ If live research for the demo business comes back thin, record with another busi
 
 Small businesses don't need another wall of AI text. They need something they can post today.
 
-I built PromoPilot for the @openuidev Burn The Chat buildathon: type one line about your promo, and it pulls your real Google Maps reviews, nearby competitors and trends through Monid, then streams a full campaign screen with OpenUI. Calendar, captions, poster, WhatsApp blast, budget.
+I built Stallfront for the @openuidev Burn The Chat buildathon: type one line about your promo, and it pulls your real Google Maps reviews, nearby competitors and trends through Monid, then streams a full campaign screen with OpenUI. Calendar, captions, poster, WhatsApp blast, budget.
 
 Repo: <link>
 Demo: <video link>

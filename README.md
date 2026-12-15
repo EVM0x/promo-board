@@ -1,8 +1,8 @@
-# PromoPilot
+# Stallfront
 
 **Type what you want to promote. Get a ready-to-post campaign, not a wall of text.**
 
-PromoPilot is an AI promo desk for small local businesses: a sate stall, a corner café, a neighborhood bakery.
+Stallfront is an AI promo desk for small local businesses: a sate stall, a corner café, a neighborhood bakery.
 The owner types one line ("weekend promo for our sate stall, budget Rp 200.000") and gets back a working campaign screen,
 built live with [OpenUI](https://www.openui.com) and grounded in real data pulled through [Monid](https://monid.ai):
 
@@ -25,7 +25,7 @@ built live with [OpenUI](https://www.openui.com) and grounded in real data pulle
 
 Ask a chatbot for a promo plan and you get 900 words to scroll, copy and reformat.
 A small business owner wants the opposite: something they can tick off, copy into Instagram and send on WhatsApp in the next ten minutes.
-PromoPilot answers with UI instead of prose. Every reply is a full OpenUI Lang program that the browser renders while it streams.
+Stallfront answers with UI instead of prose. Every reply is a full OpenUI Lang program that the browser renders while it streams.
 
 ## How it works
 

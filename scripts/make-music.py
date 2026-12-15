@@ -1,4 +1,4 @@
-# Original background track, synthesized from scratch (no samples) for the PromoPilot demo video.
+# Original background track, synthesized from scratch (no samples) for the Stallfront demo video.
 import numpy as np, wave
 SR = 44100
 BPM = 112
