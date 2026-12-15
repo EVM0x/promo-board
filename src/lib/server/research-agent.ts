@@ -171,7 +171,16 @@ export async function runResearchAgent(
   ];
   cb.onStep({ kind: "plan", label: "Plan research", detail: "Own reviews, nearby competitors, trends" });
 
+  // Stay well inside a 300 s serverless limit (e.g. Vercel Hobby).
+  const startedAll = Date.now();
+  const budgetMs = 170_000;
+  const left = () => budgetMs - (Date.now() - startedAll);
+
   for (let turn = 0; turn < 16; turn++) {
+    if (left() <= 0) throw new Error("Research took too long.");
+    if (left() < 45_000) {
+      messages.push({ role: "user", content: "Time is almost up. Call submit_research now with what you have." });
+    }
     const reply = await chatOnce({ model: config.researchModel, messages, tools: TOOLS, temperature: 0.2 }, signal);
     if (!reply) throw new Error("The research model returned nothing.");
     messages.push({ role: "assistant", content: reply.content ?? null, tool_calls: reply.tool_calls });
@@ -212,12 +221,16 @@ export async function runResearchAgent(
               result = { error: `Run limit of ${maxRuns} reached. Submit the research with what you have.` };
               break;
             }
+            if (left() < 40_000) {
+              result = { error: "Time budget nearly used. Submit the research with what you have." };
+              break;
+            }
             runs++;
             const run = await monid.run(
               String(args.provider),
               String(args.endpoint),
               { body: args.body, queryParams: args.queryParams, pathParams: args.pathParams },
-              { timeoutMs: 60_000, signal },
+              { timeoutMs: Math.min(60_000, left() - 20_000), signal },
             );
             const cost = run.cost?.value ?? 0;
             costUsd += cost;

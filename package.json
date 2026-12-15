@@ -33,5 +33,8 @@
     "@openuidev/lang-core": true,
     "sharp": true,
     "unrs-resolver": true
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

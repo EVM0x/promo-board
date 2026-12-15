@@ -69,7 +69,7 @@ With no keys the app runs in **demo mode**: the research trace and the campaign 
 
 ### Live mode
 
-Copy `.env.example` to `.env.local` and fill in your own keys. Keys are read on the server only and never sent to the browser.
+Copy `.env.example` to `.env.local` and fill in your own keys, or add them as environment variables on Vercel ([steps](docs/DEPLOY-VERCEL.md)). Keys are read on the server only and never sent to the browser.
 
 | Variable | What it does |
 | --- | --- |
