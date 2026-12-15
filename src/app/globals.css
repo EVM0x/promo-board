@@ -618,11 +618,16 @@ a {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
+}
+
+.board-grid > * {
+  min-width: 0;
 }
 
 @media (max-width: 760px) {
   .board-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -704,13 +709,17 @@ a {
   gap: 12px;
 }
 
+.research-grid > * {
+  min-width: 0;
+}
+
 .research-grid > .research-block {
   grid-column: 1 / -1;
 }
 
 @media (max-width: 860px) {
   .research-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .card-head {
     flex-direction: column;
@@ -820,6 +829,7 @@ a {
 
 .table-scroll {
   overflow-x: auto;
+  max-width: 100%;
 }
 
 .comp-table {
@@ -852,8 +862,10 @@ a {
   min-width: 220px;
 }
 
-.comp-name {
+.comp-table td.comp-name {
   font-weight: 600;
+  white-space: normal;
+  min-width: 140px;
 }
 
 /* calendar */

@@ -303,7 +303,7 @@ export function PromoApp() {
               {versions.map((v, i) => (
                 <button key={v.id} type="button" className={`version ${i === active ? "on" : ""}`} onClick={() => setActive(i)} title={v.instruction ?? "First version"}>
                   {v.label}
-                  {v.instruction ? <small>{v.instruction.slice(0, 28)}</small> : <small>First draft</small>}
+                  {v.instruction ? <small title={v.instruction}>{shortLabel(v.instruction)}</small> : <small>First draft</small>}
                 </button>
               ))}
               {streaming ? <span className="streaming-dot">Streaming UI…</span> : null}
@@ -369,4 +369,11 @@ export function PromoApp() {
       </footer>
     </div>
   );
+}
+
+function shortLabel(text: string, max = 28) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > 12 ? cut.slice(0, space) : cut).replace(/[\s,.;:]+$/, "")}…`;
 }

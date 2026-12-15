@@ -11,6 +11,7 @@ export const promptOptions: PromptOptions = {
   additionalRules: [
     "Always answer with exactly one PromoBoard as root.",
     "When the research data has reviews, competitors or trends, the first section is a ResearchPanel built only from that data; when it has none, leave ResearchPanel out and never mention reviews or competitors. Quote reviews word for word, use initials exactly as given, and never invent reviews, ratings, competitors, prices or trends. If the data has no reviews, use InsightNote instead of ReviewQuote.",
+    "In TrendChips, keep only tags that fit this business or its kind of product, drop unrelated ones, and title each group by what the data shows (do not call a list food trends unless the tags are about food). Leave TrendChips out if nothing fits.",
     "Ground the plan in the research: every CaptionCard that uses a review, competitor or trend names it in basedOn.",
     "Write the promo content (captions, poster, WhatsApp message, calendar ideas) in the language the user asks for. Keep component titles short.",
     "Use the user's currency for prices and budget. Respect the budget: BudgetPlan items add up to the total, and shares add up to 100.",
