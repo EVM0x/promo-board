@@ -1,10 +1,10 @@
 # Original background track, synthesized from scratch (no samples) for the Stallfront demo video.
-import numpy as np, wave
+import numpy as np, wave, sys
 SR = 44100
 BPM = 112
 BEAT = 60 / BPM
 BAR = 4 * BEAT
-DUR = 51.0
+DUR = float(sys.argv[1]) if len(sys.argv) > 1 else 61.0  # seconds; pass the video length
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 mix = np.zeros((N, 2))
