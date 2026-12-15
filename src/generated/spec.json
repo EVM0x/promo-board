@@ -1,0 +1,700 @@
+{
+  "root": "PromoBoard",
+  "components": {
+    "PromoBoard": {
+      "signature": "PromoBoard(title: string, summary: string, sections: (ResearchPanel | ContentCalendar | CaptionCard | PosterPreview | WhatsAppPreview | BudgetPlan | RefineBar)[])",
+      "description": "The whole campaign workspace. title names the campaign, summary is one sentence on the plan and why it should work. sections in this order: ResearchPanel, ContentCalendar, 2 to 3 CaptionCards, PosterPreview, WhatsAppPreview, BudgetPlan (only with a budget), RefineBar."
+    },
+    "ResearchPanel": {
+      "signature": "ResearchPanel(businessName: string, headline: string, items: (ReviewQuote | InsightNote | CompetitorTable | TrendChips)[], rating?: number, reviewCount?: number)",
+      "description": "The research the plan is built on: what customers say, nearby competitors and trends. Always the first section. rating is the business's own average rating, reviewCount its number of reviews, both only when the data has them."
+    },
+    "ReviewQuote": {
+      "signature": "ReviewQuote(quote: string, initials: string, stars: number, theme?: string)",
+      "description": "One customer review quote taken word for word from the research data. Never invent or paraphrase a quote. initials is the reviewer's initials only, as given in the data (e.g. \"R.A.\"). stars is 1 to 5. theme is a 1 to 3 word label of what the quote praises or complains about, e.g. \"Juicy meat\"."
+    },
+    "InsightNote": {
+      "signature": "InsightNote(title: string, text: string, tone?: \"strength\" | \"gap\" | \"opportunity\")",
+      "description": "One insight drawn from the research. tone: strength (what customers already love), gap (a weakness or what competitors do better), opportunity (an opening the promo should use)."
+    },
+    "CompetitorTable": {
+      "signature": "CompetitorTable(title: string, rows: CompetitorRow[])",
+      "description": "Table of nearby competitors. Use only competitors present in the research data."
+    },
+    "CompetitorRow": {
+      "signature": "CompetitorRow(name: string, rating?: number, distance?: string, priceHint?: string, takeaway?: string)",
+      "description": "One nearby competitor from the research data. distance and priceHint are preformatted text (e.g. \"650 m\", \"Rp 25k per 10 skewers\"). rating is 0 to 5. takeaway is one short line on what this means for the user's promo."
+    },
+    "TrendChips": {
+      "signature": "TrendChips(title: string, platform: \"tiktok\" | \"instagram\" | \"google\" | \"mixed\", tags: string[])",
+      "description": "Hashtags or topics that are trending, taken from the research data. tags are written with a leading # when they are hashtags."
+    },
+    "ContentCalendar": {
+      "signature": "ContentCalendar(title: string, days: CalendarDay[])",
+      "description": "A 7-day content calendar, one CalendarDay per day, in order."
+    },
+    "CalendarDay": {
+      "signature": "CalendarDay(day: string, channel: \"instagram\" | \"tiktok\" | \"whatsapp\" | \"facebook\" | \"google\", format: \"post\" | \"reel\" | \"story\" | \"broadcast\" | \"live\" | \"offer\", idea: string, time?: string)",
+      "description": "One day of the content calendar. day is a short label like \"Mon\" or \"Day 1\". time is a posting time like \"18:00\". idea is one concrete sentence of what to post."
+    },
+    "CaptionCard": {
+      "signature": "CaptionCard(platform: \"instagram\" | \"tiktok\" | \"facebook\" | \"whatsapp\" | \"x\", hook: string, caption: string, hashtags?: string[], basedOn?: string)",
+      "description": "A ready-to-post caption. hook is the first line that stops the scroll. caption is the full text, line breaks allowed as \\n. basedOn names the research fact it uses, e.g. \"Review: 'the sambal is addictive'\" or \"Trend: #kulinerpalembang\"; leave it out when it uses none. Write 2 to 3 CaptionCards for different platforms."
+    },
+    "PosterPreview": {
+      "signature": "PosterPreview(headline: string, offer: string, price: string, oldPrice?: string, tagline?: string, cta?: string, theme?: \"ember\" | \"fresh\" | \"night\" | \"pop\", badge?: string)",
+      "description": "A square promo poster preview. headline is 2 to 5 words. offer is the deal in a few words. price and oldPrice are preformatted (e.g. \"Rp 20.000\"). badge is a short corner label like \"Weekend only\". theme: ember (warm, grill, night food), fresh (bright, cafe, healthy), night (dark, neon, late hours), pop (playful, colorful, desserts)."
+    },
+    "WhatsAppPreview": {
+      "signature": "WhatsAppPreview(businessName: string, message: string, quickReplies?: string[])",
+      "description": "A WhatsApp broadcast message to regular customers, shown as a chat bubble. message is the full text with \\n line breaks and *bold* in WhatsApp style. quickReplies are up to 3 short reply buttons, e.g. \"Order now\"."
+    },
+    "BudgetPlan": {
+      "signature": "BudgetPlan(total: string, items: BudgetItem[])",
+      "description": "How to spend the user's budget. total is preformatted. Each BudgetItem's share is its percent of the total, 0 to 100, and the items add up to the total. Only include when the user gave a budget."
+    },
+    "BudgetItem": {
+      "signature": "BudgetItem(label: string, amount: string, note?: string, share?: number)",
+      "description": "One line of the budget. amount is preformatted, e.g. \"Rp 75.000\". note says why."
+    },
+    "RefineBar": {
+      "signature": "RefineBar(title: string, chips: RefineChip[])",
+      "description": "The last section: 3 to 5 RefineChips that change style or make another version (another tone, another offer, another platform focus)."
+    },
+    "RefineChip": {
+      "signature": "RefineChip(label: string, action: ActionExpression)",
+      "description": "A one-tap follow-up that asks for a new version, e.g. RefineChip(\"More playful\", @ToAssistant(\"Make the whole campaign more playful and use more emoji\"))."
+    }
+  },
+  "componentGroups": [
+    {
+      "name": "Layout",
+      "components": [
+        "PromoBoard"
+      ]
+    },
+    {
+      "name": "Research",
+      "components": [
+        "ResearchPanel",
+        "ReviewQuote",
+        "InsightNote",
+        "CompetitorTable",
+        "CompetitorRow",
+        "TrendChips"
+      ],
+      "notes": [
+        "Use only facts present in the research data. Never invent reviews, ratings, competitors or prices."
+      ]
+    },
+    {
+      "name": "Plan",
+      "components": [
+        "ContentCalendar",
+        "CalendarDay",
+        "CaptionCard",
+        "PosterPreview",
+        "WhatsAppPreview",
+        "BudgetPlan",
+        "BudgetItem"
+      ]
+    },
+    {
+      "name": "Follow-ups",
+      "components": [
+        "RefineBar",
+        "RefineChip"
+      ]
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "PromoBoard": {
+        "$ref": "#/$defs/PromoBoard"
+      },
+      "ResearchPanel": {
+        "$ref": "#/$defs/ResearchPanel"
+      },
+      "ReviewQuote": {
+        "$ref": "#/$defs/ReviewQuote"
+      },
+      "InsightNote": {
+        "$ref": "#/$defs/InsightNote"
+      },
+      "CompetitorTable": {
+        "$ref": "#/$defs/CompetitorTable"
+      },
+      "CompetitorRow": {
+        "$ref": "#/$defs/CompetitorRow"
+      },
+      "TrendChips": {
+        "$ref": "#/$defs/TrendChips"
+      },
+      "ContentCalendar": {
+        "$ref": "#/$defs/ContentCalendar"
+      },
+      "CalendarDay": {
+        "$ref": "#/$defs/CalendarDay"
+      },
+      "CaptionCard": {
+        "$ref": "#/$defs/CaptionCard"
+      },
+      "PosterPreview": {
+        "$ref": "#/$defs/PosterPreview"
+      },
+      "WhatsAppPreview": {
+        "$ref": "#/$defs/WhatsAppPreview"
+      },
+      "BudgetPlan": {
+        "$ref": "#/$defs/BudgetPlan"
+      },
+      "BudgetItem": {
+        "$ref": "#/$defs/BudgetItem"
+      },
+      "RefineBar": {
+        "$ref": "#/$defs/RefineBar"
+      },
+      "RefineChip": {
+        "$ref": "#/$defs/RefineChip"
+      }
+    },
+    "required": [
+      "PromoBoard",
+      "ResearchPanel",
+      "ReviewQuote",
+      "InsightNote",
+      "CompetitorTable",
+      "CompetitorRow",
+      "TrendChips",
+      "ContentCalendar",
+      "CalendarDay",
+      "CaptionCard",
+      "PosterPreview",
+      "WhatsAppPreview",
+      "BudgetPlan",
+      "BudgetItem",
+      "RefineBar",
+      "RefineChip"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "PromoBoard": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ResearchPanel"
+                },
+                {
+                  "$ref": "#/$defs/ContentCalendar"
+                },
+                {
+                  "$ref": "#/$defs/CaptionCard"
+                },
+                {
+                  "$ref": "#/$defs/PosterPreview"
+                },
+                {
+                  "$ref": "#/$defs/WhatsAppPreview"
+                },
+                {
+                  "$ref": "#/$defs/BudgetPlan"
+                },
+                {
+                  "$ref": "#/$defs/RefineBar"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "title",
+          "summary",
+          "sections"
+        ],
+        "additionalProperties": false,
+        "description": "The whole campaign workspace. title names the campaign, summary is one sentence on the plan and why it should work. sections in this order: ResearchPanel, ContentCalendar, 2 to 3 CaptionCards, PosterPreview, WhatsAppPreview, BudgetPlan (only with a budget), RefineBar."
+      },
+      "ResearchPanel": {
+        "type": "object",
+        "properties": {
+          "businessName": {
+            "type": "string"
+          },
+          "headline": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ReviewQuote"
+                },
+                {
+                  "$ref": "#/$defs/InsightNote"
+                },
+                {
+                  "$ref": "#/$defs/CompetitorTable"
+                },
+                {
+                  "$ref": "#/$defs/TrendChips"
+                }
+              ]
+            }
+          },
+          "rating": {
+            "type": "number"
+          },
+          "reviewCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "businessName",
+          "headline",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "The research the plan is built on: what customers say, nearby competitors and trends. Always the first section. rating is the business's own average rating, reviewCount its number of reviews, both only when the data has them."
+      },
+      "ReviewQuote": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "string"
+          },
+          "initials": {
+            "type": "string"
+          },
+          "stars": {
+            "type": "number"
+          },
+          "theme": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "quote",
+          "initials",
+          "stars"
+        ],
+        "additionalProperties": false,
+        "description": "One customer review quote taken word for word from the research data. Never invent or paraphrase a quote. initials is the reviewer's initials only, as given in the data (e.g. \"R.A.\"). stars is 1 to 5. theme is a 1 to 3 word label of what the quote praises or complains about, e.g. \"Juicy meat\"."
+      },
+      "InsightNote": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "strength",
+              "gap",
+              "opportunity"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "One insight drawn from the research. tone: strength (what customers already love), gap (a weakness or what competitors do better), opportunity (an opening the promo should use)."
+      },
+      "CompetitorTable": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CompetitorRow"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "description": "Table of nearby competitors. Use only competitors present in the research data."
+      },
+      "CompetitorRow": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "priceHint": {
+            "type": "string"
+          },
+          "takeaway": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "description": "One nearby competitor from the research data. distance and priceHint are preformatted text (e.g. \"650 m\", \"Rp 25k per 10 skewers\"). rating is 0 to 5. takeaway is one short line on what this means for the user's promo."
+      },
+      "TrendChips": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "tiktok",
+              "instagram",
+              "google",
+              "mixed"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "platform",
+          "tags"
+        ],
+        "additionalProperties": false,
+        "description": "Hashtags or topics that are trending, taken from the research data. tags are written with a leading # when they are hashtags."
+      },
+      "ContentCalendar": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CalendarDay"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "days"
+        ],
+        "additionalProperties": false,
+        "description": "A 7-day content calendar, one CalendarDay per day, in order."
+      },
+      "CalendarDay": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "instagram",
+              "tiktok",
+              "whatsapp",
+              "facebook",
+              "google"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "post",
+              "reel",
+              "story",
+              "broadcast",
+              "live",
+              "offer"
+            ]
+          },
+          "idea": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "day",
+          "channel",
+          "format",
+          "idea"
+        ],
+        "additionalProperties": false,
+        "description": "One day of the content calendar. day is a short label like \"Mon\" or \"Day 1\". time is a posting time like \"18:00\". idea is one concrete sentence of what to post."
+      },
+      "CaptionCard": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "instagram",
+              "tiktok",
+              "facebook",
+              "whatsapp",
+              "x"
+            ]
+          },
+          "hook": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "hashtags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "basedOn": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform",
+          "hook",
+          "caption"
+        ],
+        "additionalProperties": false,
+        "description": "A ready-to-post caption. hook is the first line that stops the scroll. caption is the full text, line breaks allowed as \\n. basedOn names the research fact it uses, e.g. \"Review: 'the sambal is addictive'\" or \"Trend: #kulinerpalembang\"; leave it out when it uses none. Write 2 to 3 CaptionCards for different platforms."
+      },
+      "PosterPreview": {
+        "type": "object",
+        "properties": {
+          "headline": {
+            "type": "string"
+          },
+          "offer": {
+            "type": "string"
+          },
+          "price": {
+            "type": "string"
+          },
+          "oldPrice": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "cta": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "ember",
+              "fresh",
+              "night",
+              "pop"
+            ]
+          },
+          "badge": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "offer",
+          "price"
+        ],
+        "additionalProperties": false,
+        "description": "A square promo poster preview. headline is 2 to 5 words. offer is the deal in a few words. price and oldPrice are preformatted (e.g. \"Rp 20.000\"). badge is a short corner label like \"Weekend only\". theme: ember (warm, grill, night food), fresh (bright, cafe, healthy), night (dark, neon, late hours), pop (playful, colorful, desserts)."
+      },
+      "WhatsAppPreview": {
+        "type": "object",
+        "properties": {
+          "businessName": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "quickReplies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "businessName",
+          "message"
+        ],
+        "additionalProperties": false,
+        "description": "A WhatsApp broadcast message to regular customers, shown as a chat bubble. message is the full text with \\n line breaks and *bold* in WhatsApp style. quickReplies are up to 3 short reply buttons, e.g. \"Order now\"."
+      },
+      "BudgetPlan": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/BudgetItem"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "How to spend the user's budget. total is preformatted. Each BudgetItem's share is its percent of the total, 0 to 100, and the items add up to the total. Only include when the user gave a budget."
+      },
+      "BudgetItem": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "share": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "amount"
+        ],
+        "additionalProperties": false,
+        "description": "One line of the budget. amount is preformatted, e.g. \"Rp 75.000\". note says why."
+      },
+      "RefineBar": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "chips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/RefineChip"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "chips"
+        ],
+        "additionalProperties": false,
+        "description": "The last section: 3 to 5 RefineChips that change style or make another version (another tone, another offer, another platform focus)."
+      },
+      "RefineChip": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "#/$defs/ActionExpression"
+          }
+        },
+        "required": [
+          "label",
+          "action"
+        ],
+        "additionalProperties": false,
+        "description": "A one-tap follow-up that asks for a new version, e.g. RefineChip(\"More playful\", @ToAssistant(\"Make the whole campaign more playful and use more emoji\"))."
+      },
+      "ActionExpression": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "open_url"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "continue_conversation"
+              },
+              "context": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "id": "promo-board"
+}
