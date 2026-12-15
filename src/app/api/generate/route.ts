@@ -19,7 +19,7 @@ function briefMessage(goal: string, business: string, language: string, research
     business ? `My business: ${business}` : null,
     `Write the promo content in: ${LANG[language] ?? "English"}`,
     "",
-    `Research data (${research.dataSource === "monid" ? "live, pulled through Monid" : "sample data for a demo"}), JSON:`,
+    `Research data (${research.dataSource === "monid" ? "live, pulled through Monid" : research.dataSource === "none" ? "none available: leave out ResearchPanel, do not invent reviews, competitors or trends, and do not set basedOn" : "sample data for a demo"}), JSON:`,
     JSON.stringify(research),
   ]
     .filter((l) => l !== null)

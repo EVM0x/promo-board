@@ -10,6 +10,12 @@ Everything here is a draft. Swap "PromoPilot" for the final name before submitti
 
 **Track:** Application. Also opt in to Best Use of Monid and the Hottest Build leaderboard.
 
+**Repo:** https://github.com/EVM0x/promo-board (make it public before submitting)
+
+**Live demo:** <Vercel link, once deployed>
+
+**Video:** <YouTube or Loom link, about 1 minute>
+
 **Description:**
 
 Small local businesses ask chatbots for promo ideas and get 900 words they still have to turn into posts.
@@ -51,3 +57,17 @@ Repo: <link>
 Demo: <video link>
 
 #BurnTheChat #OpenUI #GenerativeUI
+
+## Before you press submit
+
+- [ ] Repo is public and the README shows the screenshots
+- [ ] Live site opens and the top badge reads "Live: OpenUI + Monid"
+- [ ] Video is about 1 minute, uploaded, and set to public or unlisted
+- [ ] Track Application, plus Best Use of Monid and the leaderboard ticked
+- [ ] Post on X or LinkedIn is public, tags @openuidev and links the repo and video
+
+## Music in the demo video
+
+The background music is an original track made for this video with `scripts/make-music.py`:
+pure Python synthesis (sine pads, plucked strings, synthesized drums), no samples and no third-party recordings.
+It is free to use, with no copyright claim from anyone else.

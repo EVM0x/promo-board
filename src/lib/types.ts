@@ -1,5 +1,5 @@
 /** Normalized research data, the same shape for live Monid data and sample data. */
-export type DataSource = "monid" | "sample";
+export type DataSource = "monid" | "sample" | "none";
 
 export interface ReviewItem {
   text: string;
@@ -59,7 +59,9 @@ export interface TraceStep {
 export type ResearchEvent =
   | { type: "mode"; live: boolean; reason?: string }
   | { type: "step"; step: TraceStep }
-  | { type: "result"; research: Research };
+  | { type: "result"; research: Research }
+  /** Keeps idle connections open during long Monid runs; ignored by the client. */
+  | { type: "ping" };
 
 export interface ChatTurn {
   role: "user" | "assistant";

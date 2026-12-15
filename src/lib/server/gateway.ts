@@ -1,3 +1,4 @@
+import { fetchOrExplain } from "./net";
 import { config } from "./config";
 
 export interface GatewayMessage {
@@ -25,7 +26,7 @@ async function gatewayError(res: Response): Promise<Error> {
 
 /** One non-streaming chat completion, used by the research agent for tool calls. */
 export async function chatOnce(body: { model: string; messages: GatewayMessage[]; tools?: GatewayTool[]; temperature?: number }, signal?: AbortSignal) {
-  const res = await fetch(`${config.gatewayBaseUrl}/chat/completions`, {
+  const res = await fetchOrExplain("OpenUI Gateway", `${config.gatewayBaseUrl}/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${config.thesysKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({ ...body, stream: false }),
@@ -39,7 +40,7 @@ export async function chatOnce(body: { model: string; messages: GatewayMessage[]
 
 /** Streams the text deltas of a chat completion. */
 export async function* chatStream(body: { model: string; messages: GatewayMessage[]; temperature?: number }, signal?: AbortSignal): AsyncGenerator<string> {
-  const res = await fetch(`${config.gatewayBaseUrl}/chat/completions`, {
+  const res = await fetchOrExplain("OpenUI Gateway", `${config.gatewayBaseUrl}/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${config.thesysKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({ ...body, stream: true }),

@@ -1,11 +1,13 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- this file handles untyped JSON from external APIs and model tool calls */
 import { config } from "./config";
+import { fetchOrExplain } from "./net";
 
 /**
  * Minimal client for Monid's HTTP API (the same endpoints the official
  * @monid-ai/cli uses): discover endpoints, inspect their input, run them.
  */
 async function call<T = any>(method: "GET" | "POST", path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
-  const res = await fetch(`${config.monidBaseUrl}${path}`, {
+  const res = await fetchOrExplain("Monid", `${config.monidBaseUrl}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${config.monidKey}`,

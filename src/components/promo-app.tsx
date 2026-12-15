@@ -186,7 +186,7 @@ export function PromoApp() {
 
   const stop = () => abortRef.current?.abort();
   const current = versions[active];
-  const modeLabel = !status ? "Checking…" : status.liveResearch ? "Live: OpenUI + Monid" : status.liveGeneration ? "Live OpenUI · sample research" : "Demo mode";
+  const modeLabel = !status ? "Checking…" : status.liveResearch ? "Live: OpenUI + Monid" : status.liveGeneration ? "Live OpenUI · no Monid key" : "Demo mode";
 
   return (
     <div className="app">
@@ -327,7 +327,7 @@ export function PromoApp() {
               />
             </ResearchMetaContext.Provider>
 
-            {!streaming && renderErrors.filter((e) => e.severity !== "warning").length ? (
+            {!streaming && !current?.error && renderErrors.filter((e) => e.severity !== "warning").length ? (
               <details className="render-errors">
                 <summary>{renderErrors.length} part(s) of this answer could not be drawn</summary>
                 <ul>

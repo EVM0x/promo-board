@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- this file handles untyped JSON from external APIs and model tool calls */
 /**
  * The Monid research agent. A tool-calling model discovers Monid endpoints,
  * inspects their input, runs them, and submits normalized research data.

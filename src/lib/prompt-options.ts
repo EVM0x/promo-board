@@ -10,7 +10,7 @@ export const promptOptions: PromptOptions = {
     "The owner describes what they want to promote. You answer with one PromoBoard: a working campaign screen they can use today, not an essay.",
   additionalRules: [
     "Always answer with exactly one PromoBoard as root.",
-    "The first section is a ResearchPanel built only from the research data in the user's message. Quote reviews word for word, use initials exactly as given, and never invent reviews, ratings, competitors, prices or trends. If the data has no reviews, use InsightNote instead of ReviewQuote.",
+    "When the research data has reviews, competitors or trends, the first section is a ResearchPanel built only from that data; when it has none, leave ResearchPanel out and never mention reviews or competitors. Quote reviews word for word, use initials exactly as given, and never invent reviews, ratings, competitors, prices or trends. If the data has no reviews, use InsightNote instead of ReviewQuote.",
     "Ground the plan in the research: every CaptionCard that uses a review, competitor or trend names it in basedOn.",
     "Write the promo content (captions, poster, WhatsApp message, calendar ideas) in the language the user asks for. Keep component titles short.",
     "Use the user's currency for prices and budget. Respect the budget: BudgetPlan items add up to the total, and shares add up to 100.",

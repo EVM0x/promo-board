@@ -12,7 +12,7 @@ import { createContext, useContext, useMemo, useState } from "react";
 import { z } from "zod";
 
 /** Set by the host page: where the research data came from. The model never labels this itself. */
-export const ResearchMetaContext = createContext<{ dataSource: "monid" | "sample" | null }>({
+export const ResearchMetaContext = createContext<{ dataSource: "monid" | "sample" | "none" | null }>({
   dataSource: null,
 });
 
@@ -140,7 +140,7 @@ const TrendChips = defineComponent({
     platform: z.enum(["tiktok", "instagram", "google", "mixed"]),
     tags: z.array(z.string()),
   }),
-  component: ({ props }) => {
+  component: function TrendChipsView({ props }) {
     const { copy, copied } = useCopy();
     return (
       <div className="research-block">
@@ -190,7 +190,7 @@ const ResearchPanel = defineComponent({
     rating: z.number().optional(),
     reviewCount: z.number().optional(),
   }),
-  component: ({ props, renderNode }) => {
+  component: function ResearchPanelView({ props, renderNode }) {
     const { dataSource } = useContext(ResearchMetaContext);
     return (
       <section className="card span-2 research">
@@ -212,6 +212,8 @@ const ResearchPanel = defineComponent({
               <span className="pill pill-live">Live data via Monid</span>
             ) : dataSource === "sample" ? (
               <span className="pill pill-sample">Sample data</span>
+            ) : dataSource === "none" ? (
+              <span className="pill pill-sample">No research data</span>
             ) : null}
           </div>
         </header>
@@ -236,7 +238,7 @@ const CalendarDay = defineComponent({
     idea: z.string(),
     time: z.string().optional(),
   }),
-  component: ({ props }) => {
+  component: function CalendarDayView({ props }) {
     const [done, setDone] = useState(false);
     return (
       <li className={`day ${done ? "day-done" : ""}`}>
@@ -289,7 +291,7 @@ const CaptionCard = defineComponent({
     hashtags: z.array(z.string()).optional(),
     basedOn: z.string().optional(),
   }),
-  component: ({ props }) => {
+  component: function CaptionCardView({ props }) {
     const streaming = useIsStreaming();
     const original = useMemo(
       () => `${props.hook}\n\n${props.caption}${props.hashtags?.length ? `\n\n${props.hashtags.join(" ")}` : ""}`,
@@ -348,7 +350,7 @@ const PosterPreview = defineComponent({
     theme: z.enum(["ember", "fresh", "night", "pop"]).optional(),
     badge: z.string().optional(),
   }),
-  component: ({ props }) => {
+  component: function PosterPreviewView({ props }) {
     const themes = ["ember", "fresh", "night", "pop"] as const;
     const [theme, setTheme] = useState<(typeof themes)[number] | null>(null);
     const active = theme ?? props.theme ?? "ember";
@@ -394,7 +396,7 @@ const WhatsAppPreview = defineComponent({
     message: z.string(),
     quickReplies: z.array(z.string()).optional(),
   }),
-  component: ({ props }) => {
+  component: function WhatsAppPreviewView({ props }) {
     const streaming = useIsStreaming();
     const { copy, copied } = useCopy();
     const html = (line: string) =>
@@ -504,7 +506,7 @@ const RefineChip = defineComponent({
     label: z.string(),
     action: action(),
   }),
-  component: ({ props }) => {
+  component: function RefineChipView({ props }) {
     const trigger = useTriggerAction();
     const streaming = useIsStreaming();
     return (

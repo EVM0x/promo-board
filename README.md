@@ -64,8 +64,8 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-With no keys the app runs in **demo mode**: the research trace and the campaign stream from built-in sample data
-(clearly marked "Sample data"), so you can try the whole flow offline.
+With no keys the app runs in **demo mode**: the research trace and the campaign stream from built-in sample data for
+Taichan Bontet, a sate stall in Palembang (clearly marked "Sample data"), so you can try the whole flow offline.
 
 ### Live mode
 
@@ -80,8 +80,12 @@ Copy `.env.example` to `.env.local` and fill in your own keys, or add them as en
 | `MONID_MAX_RUNS` | Optional. Hard cap on paid Monid calls per research (default 6) |
 | `DEMO_MODE` | Optional. Set to `1` to force demo mode, e.g. while recording |
 
-The badge in the top bar shows the mode: **Demo mode**, **Live OpenUI · sample research**, or **Live: OpenUI + Monid**.
-If a live research run fails, the app says so in the trace and falls back to sample data instead of breaking.
+The badge in the top bar shows the mode: **Demo mode**, **Live OpenUI · no Monid key**, or **Live: OpenUI + Monid**.
+If a live research run fails, the app says so in the trace and carries on without research data, so the board never shows
+someone else's reviews. If the OpenUI Gateway can't be reached, the screen says so in plain words and you can press Build again.
+
+With only `THESYS_API_KEY` set, the board is generated live but without Monid research (the badge says so).
+With only `MONID_API_KEY` set, the app stays in demo mode, because the research agent itself runs on the OpenUI Gateway.
 
 ## Project layout
 
