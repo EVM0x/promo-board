@@ -10,7 +10,7 @@
 
 **Repo:** https://github.com/EVM0x/promo-board (make it public before submitting)
 
-**Live demo:** <Vercel link, once deployed>
+**Live demo:** https://stallfront.vercel.app
 
 **Video:** <YouTube or Loom link, about 1 minute>
 
@@ -40,7 +40,7 @@ It runs in demo mode with no keys, and switches to live OpenUI and Monid when ke
 | 15 to 25s | Research trace runs: Monid discover, run, cost; research cards appear | "It reads real Google Maps reviews, nearby competitors and what's trending, through Monid." |
 | 25 to 40s | Board streams in: calendar, captions with "Based on review" labels, poster style switch | "Then OpenUI builds a campaign you can use today. Every caption says where it came from." |
 | 40 to 50s | Tap "In Indonesian" or "More playful", v2 tab appears; copy the WhatsApp message | "Want it different? One tap rebuilds the whole screen." |
-| 50 to 60s | Name, one-liner, repo link | "Stallfront. A ready-to-post campaign, not a wall of text." |
+| 50 to 60s | Name, one-liner, live link | "Stallfront. A ready-to-post campaign, not a wall of text." |
 
 Tips: record in live mode with both keys so the "Live: OpenUI + Monid" badge shows. Keep the browser at 1280 wide.
 If live research for the demo business comes back thin, record with another business that has more reviews.
@@ -51,7 +51,8 @@ Small businesses don't need another wall of AI text. They need something they ca
 
 I built Stallfront for the @openuidev Burn The Chat buildathon: type one line about your promo, and it pulls your real Google Maps reviews, nearby competitors and trends through Monid, then streams a full campaign screen with OpenUI. Calendar, captions, poster, WhatsApp blast, budget.
 
-Repo: <link>
+Try it: https://stallfront.vercel.app
+Repo: https://github.com/EVM0x/promo-board
 Demo: <video link>
 
 #BurnTheChat #OpenUI #GenerativeUI

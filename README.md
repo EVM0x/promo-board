@@ -2,6 +2,8 @@
 
 **Type what you want to promote. Get a ready-to-post campaign, not a wall of text.**
 
+**Live app:** https://stallfront.vercel.app
+
 Stallfront is an AI promo desk for small local businesses: a sate stall, a corner café, a neighborhood bakery.
 The owner types one line ("weekend promo for our sate stall, budget Rp 200.000") and gets back a working campaign screen,
 built live with [OpenUI](https://www.openui.com) and grounded in real data pulled through [Monid](https://monid.ai):
